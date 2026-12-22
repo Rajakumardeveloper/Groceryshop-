@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0c831f" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="SR Mart" />
+<title>SR SONS SUPER MART | Groceries in 15 Mins</title>
+<link id="appleIconLink" rel="apple-touch-icon" href="" />
+<link id="faviconLink" rel="icon" href="" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --blink-green: #0c831f;
+    --blink-green-dark: #086317;
+    --blink-yellow: #f8cb46;
+    --navy: #0f172a;
+    --blue: #2563eb;
+    --text: #111827;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --bg: #f5f7fa;
+    --red: #e11d48;
+  }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  input, select, textarea { font-family: inherit; font-size: 14px; }
+  a { color: inherit; text-decoration: none; }
+  .hidden { display: none !important; }
+  .line-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .icon { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* GPS GATE SCREEN */
+  .gps-screen {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+    background:
+      radial-gradient(650px 420px at 10% 10%, rgba(14, 165, 233, 0.35), transparent 60%),
+      radial-gradient(550px 420px at 95% 90%, rgba(250, 204, 21, 0.22), transparent 60%),
+      linear-gradient(155deg, #04101f 0%, #0a1d3d 52%, #063763 100%);
+    color: #fff; overflow: hidden;
+  }
+  .gps-card {
+    position: relative; z-index: 2; width: 100%; max-width: 400px;
+    background: rgba(10, 22, 48, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 30px; padding: 26px 20px 22px; text-align: center;
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  }
+  .gps-logo {
+    width: 74px; height: 74px; margin: 0 auto 12px; border-radius: 22px;
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 14px 36px rgba(250, 204, 21, 0.38);
+  }
+  .gps-logo svg { width: 52px; height: 52px; }
+  .gps-title { font-size: 24px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.15; }
+  .gps-title span { color: var(--blink-yellow); }
+  .gps-sub { margin-top: 4px; font-size: 12px; color: rgba(219, 234, 254, 0.75); }
+
+  .radar-box { position: relative; width: 112px; height: 112px; margin: 18px auto 12px; display: flex; align-items: center; justify-content: center; }
+  .radar-ring { position: absolute; border-radius: 50%; border: 1.5px solid rgba(56, 189, 248, 0.4); animation: radarAnim 2.4s ease-out infinite; }
+  .radar-ring.r1 { width: 112px; height: 112px; }
+  .radar-ring.r2 { width: 78px; height: 78px; animation-delay: 0.65s; }
+  .radar-ring.r3 { width: 48px; height: 48px; animation-delay: 1.3s; }
+  @keyframes radarAnim { 0% { transform: scale(0.62); opacity: 0.95; } 100% { transform: scale(1.08); opacity: 0.08; } }
+  .radar-center {
+    position: relative; z-index: 2; width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.55);
+  }
+  .radar-center svg { width: 24px; height: 24px; stroke: #fff; }
+
+  .gps-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+    background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.38);
+    color: #fef08a; font-size: 12px; font-weight: 700;
+  }
+  .gps-text { margin-top: 11px; font-size: 12.5px; line-height: 1.55; color: rgba(219, 234, 254, 0.8); }
+  .btn-verify-main {
+    width: 100%; margin-top: 16px; padding: 14px 16px; border-radius: 16px;
+    background: linear-gradient(90deg, #fde047, #f8cb46); color: #020617;
+    font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 10px 26px rgba(250, 204, 21, 0.28);
+  }
+  .btn-verify-main:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-demo-link { margin-top: 11px; font-size: 11.5px; font-weight: 700; color: rgba(219, 234, 254, 0.68); text-decoration: underline; text-underline-offset: 3px; }
+  .gps-save-note { margin-top: 12px; font-size: 10.5px; color: rgba(134, 239, 172, 0.9); display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .gps-save-note .icon { width: 13px; height: 13px; }
+  .gps-status { margin-top: 12px; padding: 10px 12px; border-radius: 14px; font-size: 12px; font-weight: 600; line-height: 1.5; text-align: left; }
+  .gps-status.info { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.35); color: #e0f2fe; }
+  .gps-status.success { background: rgba(34, 197, 94, 0.2); border: 1px solid rgba(34, 197, 94, 0.45); color: #dcfce7; }
+  .gps-status.error { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.42); color: #fee2e2; }
+
+  /* STORE APP */
+  #storeApp { min-height: 100vh; padding-bottom: 96px; background: var(--bg); }
+  @media (min-width: 768px) { #storeApp { padding-bottom: 24px; } }
+
+  .qc-header { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid #eef0f4; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); }
+  .qc-header-top { max-width: 78rem; margin: 0 auto; padding: 10px 14px 6px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .qc-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .qc-logo { width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0; background: linear-gradient(135deg, #fde047, #f8cb46); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(248, 203, 70, 0.4); }
+  .qc-logo svg { width: 36px; height: 36px; }
+  .qc-title-wrap { min-width: 0; }
+  .qc-delivery-time { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; color: var(--blink-green); text-transform: uppercase; }
+  .qc-delivery-time .icon { width: 13px; height: 13px; }
+  .qc-shop-name { font-size: 15px; font-weight: 800; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+  .qc-header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .qc-app-btn { height: 36px; padding: 0 10px; border-radius: 11px; background: #f1f5f9; color: #0f172a; border: 1px solid #e2e8f0; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
+  .qc-app-btn .icon { width: 14px; height: 14px; color: var(--blink-green); }
+
+  .qc-location-strip { max-width: 78rem; margin: 0 auto; padding: 0 14px 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .qc-location-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; font-size: 11.5px; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qc-location-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; flex-shrink: 0; }
+  .qc-change-loc-btn { font-size: 11.5px; font-weight: 800; color: var(--blue); padding: 4px 8px; border-radius: 8px; background: #eff6ff; flex-shrink: 0; }
+
+  .qc-search-row { max-width: 78rem; margin: 0 auto; padding: 0 14px 10px; display: flex; align-items: center; gap: 8px; }
+  .qc-search-box { position: relative; flex: 1; }
+  .qc-search-box .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #64748b; }
+  .qc-search-input { width: 100%; height: 42px; padding: 0 12px 0 38px; border-radius: 12px; background: #f3f4f6; border: 1.5px solid transparent; font-size: 13.5px; outline: none; }
+  .qc-search-input:focus { background: #fff; border-color: var(--blink-green); box-shadow: 0 0 0 3px rgba(12, 131, 31, 0.12); }
+  .qc-cart-top-btn { position: relative; height: 42px; padding: 0 13px; border-radius: 12px; background: var(--blink-green); color: #fff; font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .qc-cart-top-btn .icon { width: 17px; height: 17px; }
+
+  .qc-main { max-width: 78rem; margin: 0 auto; padding: 10px 14px 20px; }
+  .qc-banner { border-radius: 18px; padding: 14px 16px; background: linear-gradient(115deg, #b91c1c 0%, #dc2626 55%, #f59e0b 100%); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 8px 22px rgba(220, 38, 38, 0.2); margin-bottom: 12px; }
+  .qc-banner-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #fde047; color: #7f1d1d; font-size: 9.5px; font-weight: 800; text-transform: uppercase; }
+  .qc-banner h4 { font-size: 15px; font-weight: 800; margin-top: 3px; }
+  .qc-banner-prices { display: flex; align-items: baseline; gap: 7px; margin-top: 2px; }
+  .qc-banner-now { font-size: 19px; font-weight: 800; color: #fef08a; }
+  .qc-banner-mrp { font-size: 11.5px; text-decoration: line-through; opacity: 0.85; }
+  .qc-banner-off { width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0; background: #fde047; color: #991b1b; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; line-height: 1; }
+  .qc-banner-off span { font-size: 8.5px; }
+
+  .qc-trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .qc-trust-item { background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 9px 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .qc-trust-item .icon { width: 18px; height: 18px; color: var(--blink-green); }
+  .qc-trust-item span { font-size: 10.5px; font-weight: 800; color: #334155; }
+  .qc-trust-item small { font-size: 9.5px; color: var(--muted); }
+
+  .qc-cat-bar { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 10px; }
+  .qc-cat-bar::-webkit-scrollbar { display: none; }
+  .qc-cat-chip { flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1.5px solid #e5e7eb; font-size: 12px; font-weight: 700; color: #374151; white-space: nowrap; }
+  .qc-cat-chip.active { background: var(--blink-green); border-color: var(--blink-green); color: #fff; box-shadow: 0 4px 10px rgba(12, 131, 31, 0.22); }
+
+  .qc-section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .qc-section-head h3 { font-size: 16px; font-weight: 800; color: var(--navy); }
+  .qc-section-head p { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+
+  .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+  @media (min-width: 640px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 920px) { .product-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+
+  .prod-card { background: #fff; border-radius: 16px; border: 1px solid #edf0f5; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); position: relative; }
+  .prod-thumb { position: relative; height: 128px; background: #fff; padding: 8px; overflow: hidden; border-bottom: 1px solid #f3f4f6; display: flex; align-items: center; justify-content: center; }
+  .prod-thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .off-badge { position: absolute; top: 7px; left: 7px; padding: 2px 7px; border-radius: 6px; background: var(--blue); color: #fff; font-size: 9.5px; font-weight: 800; }
+  .best-tag { position: absolute; top: 7px; right: 7px; padding: 2px 6px; border-radius: 6px; background: #fef3c7; color: #92400e; font-size: 8.5px; font-weight: 800; text-transform: uppercase; }
+  .out-badge { position: absolute; bottom: 7px; left: 7px; padding: 2px 7px; border-radius: 6px; background: #475569; color: #fff; font-size: 9.5px; font-weight: 800; }
+
+  .prod-body { padding: 9px 10px 10px; display: flex; flex-direction: column; flex: 1; }
+  .prod-unit-row { display: flex; align-items: center; justify-content: space-between; }
+  .prod-unit-badge { font-size: 10px; font-weight: 700; color: #64748b; background: #f3f4f6; padding: 1px 6px; border-radius: 5px; }
+  .prod-title { font-size: 12.5px; font-weight: 700; line-height: 1.3; margin-top: 5px; min-height: 32px; color: var(--text); }
+  .prod-price-row { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
+  .prod-price { font-size: 16px; font-weight: 800; color: #020617; }
+  .prod-mrp { font-size: 11px; color: #9ca3af; text-decoration: line-through; }
+  .prod-cta { margin-top: auto; padding-top: 8px; }
+
+  .btn-add-blink { width: 100%; height: 34px; border-radius: 9px; background: #fff; color: var(--blink-green); border: 1.5px solid var(--blink-green); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .btn-add-blink:disabled { background: #f3f4f6; color: #9ca3af; border-color: #e5e7eb; cursor: not-allowed; }
+  .qty-stepper-blink { height: 34px; border-radius: 9px; background: var(--blink-green); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 3px; box-shadow: 0 4px 10px rgba(12, 131, 31, 0.25); }
+  .qty-stepper-blink button { width: 27px; height: 27px; border-radius: 7px; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .qty-stepper-blink .icon { width: 14px; height: 14px; stroke-width: 2.6; }
+  .qty-stepper-blink span { font-size: 12.5px; font-weight: 800; }
+
+  .sticky-cart-bar { position: fixed; left: 10px; right: 10px; bottom: 12px; z-index: 35; border-radius: 16px; background: var(--blink-green); color: #fff; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 12px 30px rgba(12, 131, 31, 0.4); }
+  .sticky-cart-left { display: flex; align-items: center; gap: 10px; }
+  .sticky-cart-icon { width: 34px; height: 34px; border-radius: 10px; background: rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; }
+  .sticky-cart-meta small { display: block; font-size: 10.5px; opacity: 0.9; font-weight: 600; }
+  .sticky-cart-meta strong { font-size: 13.5px; font-weight: 800; }
+  .sticky-cart-right { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; background: rgba(0, 0, 0, 0.16); padding: 7px 11px; border-radius: 10px; }
+
+  .qc-footer { background: #0f172a; color: rgba(219, 234, 254, 0.68); text-align: center; font-size: 11.5px; padding: 16px 14px; line-height: 1.7; margin-top: 16px; }
+  .qc-footer a { color: var(--blink-yellow); font-weight: 700; }
+
+  .overlay { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.66); z-index: 45; }
+
+  /* CART DRAWER */
+  .cart-drawer { position: fixed; top: 0; right: 0; height: 100%; width: 100%; max-width: 25rem; background: #fff; z-index: 50; display: flex; flex-direction: column; box-shadow: -10px 0 36px rgba(2, 6, 23, 0.3); transform: translateX(100%); transition: transform 0.28s ease; }
+  .cart-drawer.open { transform: translateX(0); }
+  .drawer-head { padding: 14px 16px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-between; }
+  .drawer-head h3 { font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+  .drawer-head p { font-size: 11px; color: rgba(219, 234, 254, 0.65); margin-top: 1px; }
+  .btn-close-round { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.12); color: #fff; }
+  .btn-close-round.dark { background: #f1f5f9; color: #334155; }
+
+  .cart-list { flex: 1; overflow-y: auto; padding: 12px 14px; background: #f8fafc; display: flex; flex-direction: column; gap: 8px; }
+  .cart-empty { text-align: center; padding: 44px 16px; }
+  .cart-empty-icon { width: 60px; height: 60px; border-radius: 18px; background: #dcfce7; color: var(--blink-green); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+  .cart-empty h4 { font-size: 15px; font-weight: 800; }
+  .cart-empty p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  .cart-row-item { display: flex; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 8px; }
+  .cart-row-thumb { width: 56px; height: 56px; border-radius: 9px; border: 1px solid #f1f5f9; padding: 3px; flex-shrink: 0; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .cart-row-thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .cart-row-info { flex: 1; min-width: 0; }
+  .cart-row-title { font-size: 12px; font-weight: 800; line-height: 1.3; }
+  .cart-row-unit { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+  .cart-row-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 5px; }
+  .cart-row-price { font-size: 13px; font-weight: 800; }
+  .cart-mini-qty { display: flex; align-items: center; gap: 5px; }
+  .cart-mini-qty button { width: 23px; height: 23px; border-radius: 6px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; }
+  .cart-mini-qty span { font-size: 12px; font-weight: 800; min-width: 15px; text-align: center; }
+
+  .cart-bottom { padding: 14px 16px; border-top: 1px solid var(--line); background: #fff; }
+  .bill-line { display: flex; justify-content: space-between; font-size: 12.5px; color: #475569; margin-bottom: 5px; }
+  .bill-line strong { color: #020617; }
+  .bill-line .free { color: var(--blink-green); font-weight: 800; }
+  .bill-total { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; padding-top: 7px; margin-top: 5px; border-top: 1px solid var(--line); }
+
+  .min-order-note { margin: 8px 0; padding: 9px 11px; border-radius: 11px; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+  .min-order-note.warn { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+  .min-order-note.ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+
+  .btn-checkout-green { width: 100%; height: 46px; border-radius: 14px; background: var(--blink-green); color: #fff; font-weight: 800; font-size: 13.5px; display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 8px; box-shadow: 0 6px 16px rgba(12, 131, 31, 0.25); }
+  .btn-checkout-green:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-blue-full { width: 100%; height: 40px; border-radius: 12px; margin-top: 7px; background: var(--blue); color: #fff; font-weight: 800; font-size: 12px; }
+
+  /* MODALS */
+  .modal-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(2, 6, 23, 0.68); display: flex; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; backdrop-filter: blur(3px); }
+  .modal-box { position: relative; background: #fff; border-radius: 24px; width: 100%; max-width: 27rem; padding: 20px; box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45); margin: auto; }
+  .modal-box h3 { font-size: 18px; font-weight: 800; padding-right: 36px; display: flex; align-items: center; gap: 7px; }
+  .modal-sub { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+  .field { margin-top: 10px; }
+  .field label { display: block; font-size: 11px; font-weight: 800; color: #334155; margin-bottom: 4px; }
+  .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); outline: none; font-size: 13.5px; background: #fff; }
+  .field textarea { resize: none; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blink-green); box-shadow: 0 0 0 3px rgba(12, 131, 31, 0.14); }
+
+  .summary-card { margin-top: 13px; padding: 12px; border-radius: 14px; background: #f8fafc; border: 1px solid var(--line); font-size: 12.5px; }
+  .summary-row { display: flex; justify-content: space-between; color: #475569; margin-bottom: 5px; }
+  .summary-total { display: flex; justify-content: space-between; font-weight: 800; color: #020617; font-size: 15px; padding-top: 7px; margin-top: 6px; border-top: 1px solid var(--line); }
+  .error-box { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 12px; font-weight: 700; }
+
+  .btn-wa-order { width: 100%; margin-top: 14px; padding: 14px; border-radius: 15px; background: #16a34a; color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 10px 22px rgba(22, 163, 74, 0.25); }
+  .btn-wa-order:active { background: #15803d; }
+
+  .success-wrap { text-align: center; padding: 6px 2px; }
+  .success-badge { width: 68px; height: 68px; border-radius: 50%; background: #dcfce7; color: var(--blink-green); border: 3px solid #86efac; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+  .receipt-box { margin-top: 12px; padding: 12px; border-radius: 14px; background: #f8fafc; border: 1px solid var(--line); text-align: left; font-size: 12px; line-height: 1.55; }
+  .btn-dark-full { width: 100%; height: 44px; border-radius: 14px; margin-top: 14px; background: var(--navy); color: #fff; font-weight: 800; font-size: 13px; }
+
+  .pwa-hero { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--navy); color: #fff; margin-top: 10px; }
+  .pwa-hero-icon { width: 54px; height: 54px; border-radius: 14px; background: linear-gradient(135deg, #fde047, #f8cb46); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pwa-step-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .pwa-step-item { display: flex; gap: 10px; align-items: flex-start; padding: 9px 11px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--line); }
+  .pwa-step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: var(--blink-yellow); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  .toast-wrap { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 80; pointer-events: none; }
+  .toast-pill { padding: 9px 16px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 12.5px; font-weight: 700; box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45); white-space: nowrap; }
+  .spin { display: inline-block; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- GPS GATE -->
+<section id="gpsScreen" class="gps-screen">
+  <div class="gps-card">
+    <div class="gps-logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M31.8 5.5C18.2 5.5 8 16.7 8 31.1 8 45.9 18.6 58.5 31.8 58.5 45 58.5 55.6 45.9 55.6 31.1 55.6 16.7 45.4 5.5 31.8 5.5Z" fill="#FDE047"/>
+        <path d="M31.8 8.2C35.7 4 41.2 2.8 47 4.1 44.5 10.3 38.8 12.3 31.8 11.2Z" fill="#166534"/>
+        <path d="M22.4 27H41.2L44.2 50.2H19.4L22.4 27Z" fill="#14532D"/>
+        <path d="M25.5 27C25.5 20 38.1 20 38.1 27" fill="none" stroke="#14532D" stroke-width="4.2" stroke-linecap="round"/>
+        <text x="31.8" y="43.2" text-anchor="middle" font-family="Arial" font-size="13.5" font-weight="800" fill="#FDE047">SR</text>
+      </svg>
+    </div>
+    <h1 class="gps-title">SR SONS<br><span>SUPER MART</span></h1>
+    <p class="gps-sub">सर सांस सुपर मार्ट • Mandawali, Delhi</p>
+
+    <div class="radar-box" aria-hidden="true">
+      <div class="radar-ring r1"></div>
+      <div class="radar-ring r2"></div>
+      <div class="radar-ring r3"></div>
+      <div class="radar-center">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+      </div>
+    </div>
+
+    <div class="gps-pill">⚡ Delivery in 15–20 mins • Within <strong id="gateRadiusText">2 KM</strong></div>
+    <p class="gps-text">Verify your location once to unlock instant grocery ordering from SR SONS SUPER MART.</p>
+
+    <button id="btnVerifyGps" type="button" class="btn-verify-main">
+      <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+      <span id="btnVerifyText">Verify My Location</span>
+    </button>
+
+    <button id="btnDemoGps" type="button" class="btn-demo-link">Try Demo Location (0.86 km from shop)</button>
+
+    <div class="gps-save-note">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      Saved in browser cookies — no need to scan again next time
+    </div>
+
+    <div id="gpsStatus" class="gps-status hidden"></div>
+  </div>
+</section>
+
+<!-- STORE APP -->
+<div id="storeApp" class="hidden">
+  <header class="qc-header">
+    <div class="qc-header-top">
+      <div class="qc-brand">
+        <div class="qc-logo">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M31.8 5.5C18.2 5.5 8 16.7 8 31.1 8 45.9 18.6 58.5 31.8 58.5 45 58.5 55.6 45.9 55.6 31.1 55.6 16.7 45.4 5.5 31.8 5.5Z" fill="#FACC15"/>
+            <path d="M31.8 8.2C35.7 4 41.2 2.8 47 4.1 44.5 10.3 38.8 12.3 31.8 11.2Z" fill="#166534"/>
+            <path d="M22.4 27H41.2L44.2 50.2H19.4L22.4 27Z" fill="#14532D"/>
+            <path d="M25.5 27C25.5 20 38.1 20 38.1 27" fill="none" stroke="#14532D" stroke-width="4.2" stroke-linecap="round"/>
+            <text x="31.8" y="43.2" text-anchor="middle" font-family="Arial" font-size="13.5" font-weight="800" fill="#FDE047">SR</text>
+          </svg>
+        </div>
+        <div class="qc-title-wrap">
+          <div class="qc-delivery-time">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            Delivery in 15–20 mins
+          </div>
+          <div class="qc-shop-name">SR SONS SUPER MART</div>
+        </div>
+      </div>
+      <div class="qc-header-actions">
+        <button id="btnUseAsApp" type="button" class="qc-app-btn" title="Install App">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span>App</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="qc-location-strip">
+      <div class="qc-location-pill"><span class="dot"></span><span id="savedLocationText">Delivering to Mandawali • 0.86 km</span></div>
+      <button id="btnChangeLocation" type="button" class="qc-change-loc-btn">Change</button>
+    </div>
+
+    <div class="qc-search-row">
+      <div class="qc-search-box">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="searchInput" type="text" class="qc-search-input" placeholder='Search "dal, atta, oil, soap..."' />
+      </div>
+      <button id="btnHeaderCart" type="button" class="qc-cart-top-btn">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 8.5H8L6 3H3"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17.5" cy="19.5" r="1.2"/></svg>
+        <span id="headerCartTotal">₹0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="qc-main">
+    <div id="offerBanner" class="qc-banner hidden">
+      <div>
+        <span class="qc-banner-tag">Special Offer</span>
+        <h4 id="offerTitle"></h4>
+        <div class="qc-banner-prices">
+          <span id="offerNow" class="qc-banner-now"></span>
+          <span id="offerMrp" class="qc-banner-mrp"></span>
+        </div>
+      </div>
+      <div id="offerPct" class="qc-banner-off"></div>
+    </div>
+
+    <div class="qc-trust-strip">
+      <div class="qc-trust-item">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        <span>15–20 Mins</span><small>Fast Delivery</small>
+      </div>
+      <div class="qc-trust-item">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+        <span id="trustRadiusText">2 KM Only</span><small>Mandawali Zone</small>
+      </div>
+      <div class="qc-trust-item">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        <span>100% Fresh</span><small>Best Prices</small>
+      </div>
+    </div>
+
+    <div id="categoryBar" class="qc-cat-bar"></div>
+
+    <div class="qc-section-head">
+      <h3 id="sectionHeading">Daily Essentials</h3>
+      <p id="productCountText"></p>
+    </div>
+
+    <div id="productGrid" class="product-grid"></div>
+  </main>
+
+  <footer class="qc-footer">
+    <p>© <span id="year"></span> SR SONS SUPER MART • Mandawali, New Delhi 110092</p>
+    <p>Minimum Order: ₹<span id="footerMinOrder">500</span> • Radius: <span id="footerRadius">2</span> KM • WhatsApp: +91 9931647755</p>
+    <p><a href="https://maps.app.goo.gl/XtNHUzVVMrv6bEWG6" target="_blank" rel="noopener">Open Store on Google Maps</a></p>
+  </footer>
+
+  <div id="stickyCartBar" class="sticky-cart-bar hidden">
+    <div class="sticky-cart-left">
+      <div class="sticky-cart-icon">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 8.5H8L6 3H3"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17.5" cy="19.5" r="1.2"/></svg>
+      </div>
+      <div class="sticky-cart-meta">
+        <small id="stickyItemCount">0 items</small>
+        <strong>₹<span id="stickyTotal">0</span></strong>
+      </div>
+    </div>
+    <div class="sticky-cart-right"><span>View Cart</span><svg class="icon" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cartOverlay" class="overlay hidden"></div>
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="drawer-head">
+      <div>
+        <h3><svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;color:#f8cb46"><path d="M6 6h15l-1.5 8.5H8L6 3H3"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17.5" cy="19.5" r="1.2"/></svg> My Cart</h3>
+        <p>SR SONS SUPER MART • 15–20 mins</p>
+      </div>
+      <button id="btnCloseCart" type="button" class="btn-close-round"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="cartItemsList" class="cart-list"></div>
+    <div class="cart-bottom">
+      <div class="bill-line"><span>Item Total</span><strong id="cartSubtotal">₹0</strong></div>
+      <div class="bill-line"><span>Delivery Fee (<span id="cartRadiusText">2</span> KM)</span><span class="free">FREE</span></div>
+      <div class="bill-total"><span>To Pay</span><span id="cartTotal">₹0</span></div>
+      <div id="minOrderNotice" class="min-order-note hidden"></div>
+      <button id="btnCheckout" type="button" class="btn-checkout-green" disabled>
+        <span>Proceed to Checkout</span>
+        <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button id="btnAddMore" type="button" class="btn-blue-full hidden">Add More Items to Reach ₹<span id="minOrderHintText">500</span></button>
+    </div>
+  </aside>
+
+  <!-- CLEAN CHECKOUT MODAL (No ugly fallback section) -->
+  <div id="checkoutModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button id="btnCloseCheckout" type="button" class="btn-close-round dark" style="position:absolute;right:14px;top:14px"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h3><svg class="icon" viewBox="0 0 24 24" style="color:#0c831f"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg> Delivery Details</h3>
+      <p class="modal-sub">Location verified: <strong id="coSavedDistanceText">0.86 km</strong> from SR SONS SUPER MART</p>
+
+      <div class="field"><label>Your Name *</label><input id="custName" type="text" placeholder="e.g. Rahul Kumar" /></div>
+      <div class="field"><label>Mobile Number (10 digits) *</label><input id="custPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" /></div>
+      <div class="field"><label>Delivery Address *</label><textarea id="custAddress" rows="2" placeholder="House / Flat no., Street, Landmark..."></textarea></div>
+      <div class="field"><label>Landmark / Area</label><input id="custLandmark" type="text" placeholder="Near Temple / Railway Colony..." /></div>
+      <div class="field"><label>Instructions (Optional)</label><input id="custInstructions" type="text" placeholder="e.g. Call before delivery" /></div>
+      <div class="field"><label>Payment Method</label>
+        <select id="custPayment">
+          <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+          <option value="UPI on Delivery">UPI on Delivery</option>
+        </select>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-row"><span>Items (<span id="coItemCount">0</span>)</span><span id="coItemsText"></span></div>
+        <div class="summary-row"><span>Delivery</span><span style="color:#0c831f;font-weight:800">FREE</span></div>
+        <div class="summary-total"><span>Grand Total</span><span>₹<span id="coGrandTotal">0</span></span></div>
+      </div>
+
+      <div id="coError" class="error-box hidden"></div>
+      <button id="btnSendWhatsApp" type="button" class="btn-wa-order">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg>
+        <span>Place Order on WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div id="successModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="success-wrap">
+        <div class="success-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+        <h3>Order Placed Successfully!</h3>
+        <p>Your order has been sent to SR SONS SUPER MART on WhatsApp.</p>
+        <div id="successReceipt" class="receipt-box"></div>
+        <button id="btnContinueShopping" type="button" class="btn-dark-full">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA INSTALL MODAL -->
+  <div id="pwaModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button id="btnClosePwa" type="button" class="btn-close-round dark" style="position:absolute;right:14px;top:14px"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h3><svg class="icon" viewBox="0 0 24 24" style="color:#0c831f"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg> Use as App</h3>
+      <p class="modal-sub">Install SR SONS SUPER MART on your home screen for full-screen app experience.</p>
+      <div class="pwa-hero">
+        <div class="pwa-hero-icon"><svg viewBox="0 0 64 64"><path d="M31.8 5.5C18.2 5.5 8 16.7 8 31.1 8 45.9 18.6 58.5 31.8 58.5 45 58.5 55.6 45.9 55.6 31.1 55.6 16.7 45.4 5.5 31.8 5.5Z" fill="#FDE047"/><path d="M31.8 8.2C35.7 4 41.2 2.8 47 4.1 44.5 10.3 38.8 12.3 31.8 11.2Z" fill="#166534"/><path d="M22.4 27H41.2L44.2 50.2H19.4L22.4 27Z" fill="#14532D"/><text x="31.8" y="43.2" text-anchor="middle" font-family="Arial" font-size="13.5" font-weight="800" fill="#FDE047">SR</text></svg></div>
+        <div><h4>SR SONS SUPER MART</h4><p>Groceries in 15–20 mins • 2 KM Zone</p></div>
+      </div>
+      <div class="pwa-step-list">
+        <div class="pwa-step-item"><div class="pwa-step-num">1</div><div><strong>Tap "Install App Now" below</strong><span>Or use browser menu (⋮ / Share) → Add to Home Screen.</span></div></div>
+        <div class="pwa-step-item"><div class="pwa-step-num">2</div><div><strong>Confirm Add / Install</strong><span>Branded SR icon appears on your home screen.</span></div></div>
+        <div class="pwa-step-item"><div class="pwa-step-num">3</div><div><strong>Open from Home Screen</strong><span>Works full-screen like a native grocery app.</span></div></div>
+      </div>
+      <button id="btnNativeInstall" type="button" class="btn-verify-main" style="margin-top:14px">Install App Now</button>
+    </div>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap hidden"><div id="toastText" class="toast-pill">Added to cart</div></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
